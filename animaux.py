@@ -23,11 +23,13 @@ class Robot:
         return "Bonjour !"
 
 
-def faire_parler(animal):
-    print(animal.parler())
+def faire_parler(animal, repetitions=1):
+    son = animal.parler()
+    for _ in range(repetitions):
+        print(son)
 
 
 if __name__ == "__main__":
-    animaux = [Chien(), Chat(), Chien(), Vache(), Robot()]
+    animaux = [Chat(), Chien(), Vache(), Robot(), Chien()]
     for animal in animaux:
         faire_parler(animal)

@@ -3,17 +3,24 @@ import math
 
 
 class Forme(ABC):
+    def verifier_dimension(self, valeur):
+        if valeur <= 0:
+            raise ValueError("La dimension doit être positive")
+        return valeur
+
     @abstractmethod
     def aire(self):
         pass
 
     def __str__(self):
-        return f"{self.__class__.__name__} – aire : {self.aire():.2f}"
+        nom = type(self).__name__
+        surface = self.aire()
+        return f"{nom} – aire : {surface:.2f}"
 
 
 class Cercle(Forme):
     def __init__(self, rayon):
-        self.rayon = rayon
+        self.rayon = self.verifier_dimension(rayon)
 
     def aire(self):
         return math.pi * self.rayon ** 2
@@ -21,8 +28,8 @@ class Cercle(Forme):
 
 class Rectangle(Forme):
     def __init__(self, largeur, hauteur):
-        self.largeur = largeur
-        self.hauteur = hauteur
+        self.largeur = self.verifier_dimension(largeur)
+        self.hauteur = self.verifier_dimension(hauteur)
 
     def aire(self):
         return self.largeur * self.hauteur
@@ -30,14 +37,14 @@ class Rectangle(Forme):
 
 class Triangle(Forme):
     def __init__(self, base, hauteur):
-        self.base = base
-        self.hauteur = hauteur
+        self.base = self.verifier_dimension(base)
+        self.hauteur = self.verifier_dimension(hauteur)
 
     def aire(self):
         return 0.5 * self.base * self.hauteur
 
 
 if __name__ == "__main__":
-    formes = [Cercle(3), Rectangle(4, 5), Triangle(6, 2)]
+    formes = [Cercle(2.5), Rectangle(3, 7), Triangle(8, 3)]
     for forme in formes:
         print(forme)

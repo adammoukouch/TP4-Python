@@ -2,7 +2,7 @@ from abc import ABC, abstractmethod
 
 
 def numero_valide(numero):
-    if not numero.isdigit() or not 13 <= len(numero) <= 19:
+    if not numero.isascii() or not numero.isdigit() or not 13 <= len(numero) <= 19:
         return False
     total = 0
     for i, chiffre in enumerate(reversed(numero)):
@@ -25,6 +25,9 @@ class Paiement(ABC):
     def payer(self):
         pass
 
+    def montant_formate(self):
+        return f"{self._montant:.2f} €"
+
 
 class CarteBancaire(Paiement):
     def __init__(self, montant, numero, cvv):
@@ -37,7 +40,7 @@ class CarteBancaire(Paiement):
         self._cvv = cvv
 
     def payer(self):
-        return f"Carte bancaire : {self._montant:.2f} €"
+        return f"Carte bancaire : {self.montant_formate()}"
 
 
 class PayPal(Paiement):
@@ -47,7 +50,7 @@ class PayPal(Paiement):
         self._token = token
 
     def payer(self):
-        return f"PayPal : {self._montant:.2f} €"
+        return f"PayPal : {self.montant_formate()}"
 
 
 class Crypto(Paiement):
@@ -57,7 +60,7 @@ class Crypto(Paiement):
         self._reseau = reseau
 
     def payer(self):
-        return f"Crypto {self._reseau} : {self._montant:.2f} €"
+        return f"Crypto {self._reseau} : {self.montant_formate()}"
 
 
 def traiter_paiements(paiements):
@@ -67,11 +70,11 @@ def traiter_paiements(paiements):
 
 if __name__ == "__main__":
     paiements = [
-        CarteBancaire(50, "4242424242424242", "123"),
-        CarteBancaire(75, "4242424242424242", "456"),
-        PayPal(30, "alice@example.com", "demo"),
-        PayPal(45, "bob@example.com", "demo"),
-        Crypto(100, "wallet_demo_1", "BTC"),
-        Crypto(80, "wallet_demo_2", "ETH")
+        CarteBancaire(32.5, "4242424242424242", "123"),
+        CarteBancaire(68, "4242424242424242", "456"),
+        PayPal(24.9, "sam@example.com", "demo"),
+        PayPal(51, "nora@example.com", "demo"),
+        Crypto(90, "wallet_demo_a", "BTC"),
+        Crypto(42, "wallet_demo_b", "ETH")
     ]
     traiter_paiements(paiements)
